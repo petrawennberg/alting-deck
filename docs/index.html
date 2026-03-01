@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alting — Why Human-Centered Infrastructure Is Ethically Required</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a18;
+    --paper: #f6f3ee;
+    --warm: #e8e3db;
+    --accent: #8b4513;
+    --muted: #7a756d;
+    --highlight: #c4501a;
+  }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    background: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .deck { position: relative; width: 100%; height: 100%; }
+
+  .slide {
+    position: absolute; inset: 0;
+    display: flex; align-items: flex-start; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.5s ease;
+    background: var(--paper);
+    overflow-y: auto;
+    padding-top: 40px; padding-bottom: 40px;
+  }
+  .slide.active { opacity: 1; pointer-events: auto; }
+
+  .slide-inner { width: 100%; max-width: 880px; padding: 60px 80px; }
+
+  h1 {
+    font-family: 'Instrument Serif', serif; font-weight: 400;
+    font-size: 4rem; line-height: 1.1; color: var(--ink);
+    margin-bottom: 0.5em; letter-spacing: -0.02em;
+  }
+  h2 {
+    font-family: 'Instrument Serif', serif; font-weight: 400;
+    font-size: 2.8rem; line-height: 1.2; color: var(--ink);
+    margin-bottom: 0.6em; letter-spacing: -0.01em;
+  }
+  h3 {
+    font-family: 'DM Sans', sans-serif; font-weight: 600;
+    font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--muted); margin-bottom: 1.5em;
+  }
+  p {
+    font-size: 1.1rem; line-height: 1.7; color: var(--ink);
+    margin-bottom: 0.9em; font-weight: 300;
+  }
+  p:last-child { margin-bottom: 0; }
+  .lead { font-size: 1.25rem; line-height: 1.6; font-weight: 700; }
+  strong { font-weight: 500; color: var(--ink); }
+  em { font-style: italic; color: var(--muted); }
+  .quiet { color: var(--muted); font-weight: 300; }
+  .highlight { color: var(--highlight); font-weight: 500; }
+
+  .big-quote {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.8rem; line-height: 1.4; font-style: italic;
+    color: var(--ink); border-left: 3px solid var(--accent);
+    padding-left: 1.2em; margin: 1em 0;
+  }
+  .big-statement {
+    font-family: 'Instrument Serif', serif;
+    font-size: 2.4rem; line-height: 1.3; color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  ul { list-style: none; margin: 0.5em 0 1em; }
+  ul li {
+    font-size: 1.1rem; line-height: 1.7; font-weight: 300;
+    color: var(--ink); padding: 0.25em 0 0.25em 1.4em; position: relative;
+  }
+  ul li::before {
+    content: ''; position: absolute; left: 0; top: 0.8em;
+    width: 5px; height: 5px; border-radius: 50%; background: var(--accent);
+  }
+
+  /* Comparison */
+  .compare {
+    display: grid; grid-template-columns: 1fr 1fr;
+    margin: 1.2em 0; border-top: 2px solid var(--ink);
+  }
+  .compare-col { padding: 1.2em 1.2em 1.2em 0; }
+  .compare-col:last-child { padding-left: 1.2em; border-left: 1px solid var(--warm); }
+  .compare-header {
+    font-family: 'DM Sans', sans-serif; font-weight: 600;
+    font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--muted); margin-bottom: 0.8em;
+  }
+  .compare-col.human .compare-header { color: var(--accent); }
+  .compare-item { font-size: 1.05rem; line-height: 1.5; font-weight: 300; padding: 0.3em 0; color: var(--ink); }
+  .compare-col.extraction .compare-item { color: var(--muted); }
+
+  /* Horizon cards */
+  .horizon {
+    border-top: 2px solid var(--ink); padding-top: 1.2em; margin-top: 0.5em;
+  }
+  .horizon-label {
+    font-family: 'DM Sans', sans-serif; font-weight: 600;
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--accent); margin-bottom: 0.4em;
+  }
+  .horizon h2 { margin-bottom: 0.4em; }
+
+  /* Ting cards */
+  .ting-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.2em;
+    margin: 1em 0;
+  }
+  .ting-card {
+    border: 1px solid var(--warm); padding: 1.2em;
+    border-radius: 3px;
+  }
+  .ting-card h4 {
+    font-family: 'Instrument Serif', serif; font-weight: 400;
+    font-size: 1.15rem; color: var(--ink); margin-bottom: 0.5em;
+  }
+  .ting-card p {
+    font-size: 0.9rem; line-height: 1.5; margin-bottom: 0.5em;
+  }
+  .ting-card .ting-partner {
+    font-size: 0.78rem; color: var(--accent); font-weight: 500;
+    margin-top: 0.8em; padding-top: 0.6em; border-top: 1px solid var(--warm);
+  }
+
+  /* Flow diagram */
+  .flow {
+    display: flex; align-items: center; justify-content: flex-start;
+    gap: 0; margin: 1.5em 0;
+    border: 1px solid rgba(246,243,238,0.15); border-radius: 8px;
+    padding: 1em 1.4em;
+  }
+  .flow-step {
+    text-align: left;
+  }
+  .flow-step .flow-label {
+    font-family: 'DM Sans', sans-serif; font-weight: 600;
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  .flow-step .flow-text { display: none; }
+  .flow-arrow {
+    font-size: 1.2rem; color: var(--muted);
+    flex-shrink: 0; padding: 0 1em;
+  }
+
+  /* Walls */
+  .walls { list-style: none; margin: 0.8em 0; border-top: 1px solid var(--warm); }
+  .walls li {
+    font-size: 0.95rem; line-height: 1.5; font-weight: 300;
+    padding: 0.5em 0; border-bottom: 1px solid var(--warm);
+    padding-left: 0; display: flex; gap: 0.6em;
+  }
+  .walls li::before { content: none; }
+  .walls .wall-name { font-weight: 500; white-space: nowrap; min-width: 180px; }
+  .walls .wall-desc { color: var(--muted); }
+
+  /* Dark slides */
+  .slide.dark { background: var(--ink); }
+  .slide.dark h1, .slide.dark h2, .slide.dark p, .slide.dark li,
+  .slide.dark .big-statement, .slide.dark strong { color: var(--paper); }
+  .slide.dark h3 { color: rgba(246,243,238,0.4); }
+  .slide.dark .quiet { color: rgba(246,243,238,0.5); }
+  .slide.dark .highlight { color: #e8965a; }
+  .slide.dark .flow-label { color: #e8965a; }
+  .slide.dark .flow-arrow { color: rgba(246,243,238,0.35); }
+  .slide.dark .big-quote { color: var(--paper); border-left-color: #e8965a; }
+  .slide.dark ul li::before { background: #e8965a; }
+  .slide.dark .walls { border-top-color: rgba(246,243,238,0.12); }
+  .slide.dark .walls li { border-bottom-color: rgba(246,243,238,0.12); }
+  .slide.dark .walls .wall-desc { color: rgba(246,243,238,0.5); }
+
+  /* Title slide */
+  .slide.title-slide, .slide.closing { align-items: center; padding-top: 0; padding-bottom: 0; }
+  .slide.title-slide { background: var(--ink); }
+  .title-slide h1 { font-size: 3.4rem; color: var(--paper); margin-bottom: 0.3em; }
+  .title-slide .subtitle { font-size: 1.15rem; color: rgba(246,243,238,0.5); font-weight: 300; margin-bottom: 2em; }
+  .title-slide .meta { font-size: 0.85rem; color: rgba(246,243,238,0.35); font-weight: 300; line-height: 1.8; }
+
+  /* Nav */
+  .nav {
+    position: fixed; bottom: 30px; right: 40px;
+    display: flex; align-items: center; gap: 16px; z-index: 100;
+  }
+  .nav-btn {
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.15); background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(10px); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; color: var(--ink);
+  }
+  .nav.on-dark .nav-btn { border-color: rgba(255,255,255,0.15); background: rgba(255,255,255,0.08); color: var(--paper); }
+  .nav-btn:hover { background: rgba(0,0,0,0.06); }
+  .nav.on-dark .nav-btn:hover { background: rgba(255,255,255,0.15); }
+  .nav-count { font-size: 0.75rem; color: var(--muted); font-weight: 400; letter-spacing: 0.05em; min-width: 40px; text-align: center; }
+  .nav.on-dark .nav-count { color: rgba(246,243,238,0.35); }
+
+  .progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--accent); transition: width 0.4s ease; z-index: 100; }
+
+  @media (max-width: 768px) {
+    .slide-inner { padding: 60px 28px 40px; }
+    h1 { font-size: 2.8rem; } h2 { font-size: 2.1rem; }
+    .title-slide h1 { font-size: 2.4rem; }
+    .big-statement { font-size: 1.7rem; } .big-quote { font-size: 1.4rem; }
+    .compare { grid-template-columns: 1fr; }
+    .compare-col:last-child { border-left: none; border-top: 1px solid var(--warm); padding-left: 0; }
+    .ting-grid { grid-template-columns: 1fr; }
+    .walls .wall-name { min-width: auto; }
+    .walls li { flex-direction: column; gap: 0.2em; }
+    .flow { flex-direction: column; gap: 0.8em; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+  /* ── Mockup pair layout ── */
+  .mockup-pair {
+    display: flex; gap: 28px; align-items: flex-start; justify-content: center;
+    margin: 1em auto 0;
+  }
+  .mockup-pair .mockup-label {
+    font-family: 'DM Sans', sans-serif; font-weight: 600;
+    font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--muted); text-align: center; margin-bottom: 8px;
+  }
+
+  /* ── Browser mockup ── */
+  .mockup-browser {
+    background: #fff; border-radius: 8px; overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12), 0 1px 3px rgba(0,0,0,0.08);
+    max-width: 680px; margin: 1.2em auto 0;
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+  .mockup-pair .mockup-browser { flex: 1; min-width: 0; margin: 0; }
+  .mockup-chrome {
+    background: #f0eeeb; padding: 7px 12px; display: flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid #e0ddd8;
+  }
+  .mockup-dots { display: flex; gap: 4px; }
+  .mockup-dots span { width: 7px; height: 7px; border-radius: 50%; }
+  .mockup-dots span:nth-child(1) { background: #ee6a5f; }
+  .mockup-dots span:nth-child(2) { background: #f5bd4f; }
+  .mockup-dots span:nth-child(3) { background: #62c554; }
+  .mockup-url {
+    flex: 1; background: #fff; border-radius: 4px; padding: 3px 8px;
+    font-size: 0.58rem; color: #8C8686; font-family: 'DM Sans', sans-serif;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .mockup-url .lock { color: #30B271; font-size: 0.55rem; }
+
+  /* Browser sidebar nav */
+  .mockup-with-sidebar {
+    display: flex; font-family: 'Inter', -apple-system, sans-serif;
+  }
+  .mockup-sidenav {
+    width: 72px; background: #F7F5F2; border-right: 1px solid #EEEAE6;
+    padding: 10px 0 8px; flex-shrink: 0;
+  }
+  .mockup-sidenav-brand {
+    text-align: center; padding: 0 4px 8px; margin-bottom: 4px;
+    border-bottom: 1px solid #EEEAE6;
+  }
+  .mockup-sidenav-brand .sn-seal {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: #E5E0DB; margin: 0 auto 3px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.4rem; color: #8C8686; font-weight: 700;
+  }
+  .mockup-sidenav-brand .sn-name {
+    font-size: 0.38rem; font-weight: 600; color: #1E1919; line-height: 1.2;
+  }
+  .mockup-sidenav-item {
+    display: flex; align-items: center; gap: 4px;
+    padding: 4px 8px; font-size: 0.42rem; color: #544F4F;
+    font-weight: 500; cursor: default;
+  }
+  .mockup-sidenav-item svg { width: 10px; height: 10px; flex-shrink: 0; stroke: #8C8686; }
+  .mockup-sidenav-item.active {
+    background: #EBF0FF; color: #0061FF; border-right: 2px solid #0061FF;
+  }
+  .mockup-sidenav-item.active svg { stroke: #0061FF; }
+
+  /* Browser page content */
+  .mockup-page {
+    flex: 1; padding: 14px 16px 16px;
+    font-family: 'Inter', -apple-system, sans-serif;
+    overflow: hidden;
+  }
+  .mockup-page .m-badge {
+    display: inline-flex; align-items: center; gap: 3px;
+    background: #E8F5EE; color: #30B271; font-size: 0.5rem; font-weight: 600;
+    padding: 2px 6px; border-radius: 3px; margin-bottom: 3px;
+  }
+  .mockup-page .m-id {
+    font-size: 0.46rem; color: #8C8686; font-weight: 500; margin-left: 6px;
+  }
+  .mockup-page .m-title {
+    font-family: 'Inter', sans-serif; font-weight: 700;
+    font-size: 0.82rem; color: #1E1919; margin: 4px 0 3px; line-height: 1.25;
+  }
+  .mockup-page .m-desc {
+    font-size: 0.52rem; color: #544F4F; line-height: 1.45; margin-bottom: 10px;
+  }
+  .mockup-page .mockup-meta {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+    margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #EEEAE6;
+  }
+  .mockup-page .mm-label {
+    font-size: 0.38rem; text-transform: uppercase; letter-spacing: 0.05em;
+    color: #8C8686; font-weight: 600; margin-bottom: 1px;
+  }
+  .mockup-page .mm-value { font-size: 0.48rem; color: #1E1919; font-weight: 600; }
+  .mockup-page .mm-value.critical { color: #D3362D; }
+  .mockup-page .mockup-cards {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px;
+  }
+  .mockup-page .mockup-vcard {
+    padding: 7px 8px; border-radius: 5px; border: 1px solid #EEEAE6;
+  }
+  .mockup-page .mockup-vcard.for { border-left: 2px solid #30B271; }
+  .mockup-page .mockup-vcard.against { border-left: 2px solid #D3362D; }
+  .mockup-page .mv-badge {
+    display: inline-flex; align-items: center; gap: 2px;
+    font-size: 0.42rem; font-weight: 600; padding: 1px 4px; border-radius: 2px;
+  }
+  .mockup-page .mockup-vcard.for .mv-badge { background: #D4F0E0; color: #30B271; }
+  .mockup-page .mockup-vcard.against .mv-badge { background: #FBDBD9; color: #D3362D; }
+  .mockup-page .mv-title { font-size: 0.5rem; font-weight: 600; color: #1E1919; margin-top: 3px; }
+  .mockup-page .mv-desc { font-size: 0.42rem; color: #544F4F; margin-top: 2px; line-height: 1.35; }
+  .mockup-page .mockup-cta {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: #0061FF; color: #fff; font-size: 0.48rem; font-weight: 600;
+    padding: 5px 10px; border-radius: 4px; font-family: 'Inter', sans-serif;
+  }
+  .mockup-page .mockup-cta-row { display: flex; align-items: center; gap: 8px; }
+  .mockup-page .mockup-cta-hint { font-size: 0.4rem; color: #8C8686; }
+
+  /* ── Phone mockup (iPhone 15 Pro style) ── */
+  .mockup-phone-wrap { flex-shrink: 0; }
+  .mockup-phone {
+    width: 196px; background: #f0eeeb; border-radius: 24px; padding: 4px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15), 0 2px 8px rgba(0,0,0,0.08),
+      inset 0 0 0 1px rgba(255,255,255,0.18);
+  }
+  .mockup-screen {
+    background: #fff; border-radius: 20px; overflow: hidden;
+    display: flex; flex-direction: column; height: 424px;
+  }
+
+  /* Dynamic Island + status bar */
+  .mockup-di-bar {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 8px 18px 0; background: #fff; position: relative;
+  }
+  .mockup-di-bar .sb-time {
+    font-size: 0.48rem; font-weight: 600; color: #1E1919;
+    font-family: 'Inter', -apple-system, sans-serif;
+    margin-top: 2px;
+  }
+  .mockup-di-bar .sb-icons {
+    display: flex; gap: 3px; align-items: center; margin-top: 2px;
+  }
+  .mockup-di-bar .sb-icons svg { width: 9px; height: 9px; }
+  .mockup-di-pill {
+    position: absolute; left: 50%; transform: translateX(-50%); top: 6px;
+    width: 52px; height: 14px; background: #e0ddd8; border-radius: 12px;
+  }
+
+  /* App header — LFWC warm style */
+  .mockup-app-header {
+    background: #fff; padding: 8px 12px 8px 16px;
+    border-bottom: 1px solid #E5E0DB;
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .mockup-app-header .ah-zone {
+    font-size: 0.78rem; font-weight: 700; color: #1E1919; margin-bottom: 1px;
+  }
+  .mockup-app-header .ah-sub {
+    font-size: 0.42rem; color: #8C8686; font-weight: 400;
+  }
+  .mockup-app-header .ah-hamburger {
+    width: 16px; height: 16px; flex-shrink: 0; color: #1E1919;
+  }
+
+  /* App content */
+  .mockup-app-content {
+    padding: 10px 12px 6px; flex: 1; overflow: hidden;
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #FAFAF8;
+  }
+
+  /* App cards — matches LFWC card style */
+  .app-card {
+    background: #fff; border: 1px solid #E5E0DB; border-radius: 8px;
+    padding: 10px 10px 8px; margin-bottom: 8px;
+  }
+  .app-card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .app-card .ac-badge {
+    display: inline-flex; align-items: center; gap: 3px;
+    font-size: 0.42rem; font-weight: 600; padding: 2px 6px; border-radius: 4px;
+    font-family: 'Inter', sans-serif;
+  }
+  .app-card .ac-badge.delib { background: #FFF3E0; color: #D97917; }
+  .app-card .ac-badge.info { background: #E8F5EE; color: #30B271; }
+  .app-card .ac-badge.event { background: #EBF0FF; color: #0061FF; }
+  .app-card .ac-date {
+    font-size: 0.38rem; color: #8C8686; font-weight: 500;
+  }
+  .app-card .ac-title {
+    font-size: 0.56rem; font-weight: 600; color: #1E1919; margin-bottom: 3px;
+    line-height: 1.3;
+  }
+  .app-card .ac-desc {
+    font-size: 0.42rem; color: #544F4F; line-height: 1.45; margin-bottom: 6px;
+  }
+  .app-card .ac-progress {
+    height: 3px; background: #EEEAE6; border-radius: 4px; overflow: hidden;
+    margin-bottom: 3px;
+  }
+  .app-card .ac-progress-fill { height: 100%; border-radius: 4px; }
+  .app-card .ac-progress-fill.accent { background: #0061FF; }
+  .app-card .ac-progress-fill.green { background: #30B271; }
+  .app-card .ac-stat {
+    font-size: 0.38rem; color: #8C8686; font-weight: 500;
+  }
+  .app-card .ac-actions {
+    display: flex; gap: 4px; margin-top: 4px;
+  }
+  .app-card .ac-btn {
+    font-size: 0.34rem; font-weight: 600; padding: 2px 7px; border-radius: 4px;
+    background: #0061FF; color: #fff; display: inline-block;
+    font-family: 'Inter', -apple-system, sans-serif;
+  }
+  .app-card .ac-btn.ghost {
+    background: transparent; color: #0061FF; border: 1px solid #0061FF;
+  }
+  .app-card .ac-event-row {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .app-card .ac-event-date {
+    background: #F7F5F2; border-radius: 6px; padding: 4px 7px; text-align: center;
+    flex-shrink: 0;
+  }
+  .app-card .ac-event-date .ed-month {
+    font-size: 0.32rem; font-weight: 600; color: #8C8686; text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .app-card .ac-event-date .ed-day {
+    font-size: 0.68rem; font-weight: 700; color: #1E1919; line-height: 1;
+  }
+
+  /* Zone stats row */
+  .app-stats {
+    display: flex; justify-content: space-around;
+    background: #fff; border: 1px solid #E5E0DB; border-radius: 8px;
+    padding: 8px 0; margin-top: 4px;
+  }
+  .app-stat { text-align: center; }
+  .app-stat .as-num { font-size: 0.68rem; font-weight: 700; color: #0061FF; }
+  .app-stat .as-label {
+    font-size: 0.34rem; color: #8C8686; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.04em; margin-top: 1px;
+  }
+
+  /* Bottom tab bar */
+  .mockup-tabs {
+    display: flex; border-top: 1px solid #E5E0DB;
+    background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+    padding: 5px 0 14px; margin-top: auto;
+  }
+  .mockup-tab {
+    flex: 1; text-align: center; font-family: 'Inter', sans-serif;
+  }
+  .mockup-tab svg { display: block; margin: 0 auto 2px; width: 14px; height: 14px; }
+  .mockup-tab .tab-label {
+    font-size: 0.35rem; font-weight: 500; color: #8C8686;
+  }
+  .mockup-tab.active svg { stroke: #0061FF; }
+  .mockup-tab.active .tab-label { color: #0061FF; font-weight: 600; }
+
+  /* Home indicator pill */
+  .mockup-home-ind {
+    display: flex; justify-content: center; padding: 0 0 4px;
+    background: rgba(255,255,255,0.92);
+  }
+  .mockup-home-ind span {
+    width: 48px; height: 3px; background: #1E1919; border-radius: 3px; opacity: 0.2;
+  }
+
+  /* ── Map/co-design mockup ── */
+  .mockup-map-browser { max-width: 780px; margin: 1em auto 0; }
+
+  /* Map area */
+  .mockup-map-area {
+    flex: 1; position: relative; overflow: hidden;
+    font-family: 'Inter', -apple-system, sans-serif;
+    background:
+      linear-gradient(135deg, #F5E6D3 0%, #EDCFB5 30%, #F2DCC4 55%, #E8C9A8 80%, #F0D8BE 100%);
+  }
+  .mockup-with-sidebar .mockup-map-area { height: 320px; }
+  /* Street grid */
+  .map-st {
+    position: absolute; background: rgba(255,255,255,0.6);
+  }
+  .map-st.h { height: 16px; left: 0; right: 0; }
+  .map-st.v { width: 16px; top: 0; bottom: 0; }
+  .map-st-label {
+    position: absolute; font-size: 0.38rem; font-weight: 600; color: rgba(0,0,0,0.25);
+    text-transform: uppercase; letter-spacing: 0.06em;
+    font-family: 'Inter', sans-serif;
+  }
+  /* Buildings */
+  .map-bldg {
+    position: absolute; background: rgba(180,172,160,0.3); border-radius: 2px;
+  }
+  /* Trees */
+  .map-tree {
+    position: absolute; border-radius: 50%;
+  }
+  .map-tree.existing {
+    width: 14px; height: 14px; background: radial-gradient(circle, #3DC47D 30%, #30B271 100%);
+    box-shadow: 0 0 8px rgba(48,178,113,0.35);
+  }
+  .map-tree.proposed {
+    width: 16px; height: 16px;
+    background: radial-gradient(circle, rgba(0,97,255,0.15) 30%, rgba(0,97,255,0.08) 100%);
+    border: 2px dashed #0061FF;
+  }
+  .map-tree.selected {
+    width: 16px; height: 16px;
+    background: radial-gradient(circle, rgba(0,97,255,0.25) 30%, rgba(0,97,255,0.12) 100%);
+    border: 2px solid #0061FF;
+    box-shadow: 0 0 12px rgba(0,97,255,0.35);
+  }
+  /* Heat legend */
+  .map-legend {
+    position: absolute; bottom: 8px; left: 8px;
+    background: rgba(255,255,255,0.88); backdrop-filter: blur(6px);
+    border-radius: 4px; padding: 5px 8px; font-family: 'Inter', sans-serif;
+  }
+  .map-legend-title {
+    font-size: 0.34rem; font-weight: 600; color: #8C8686;
+    text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px;
+  }
+  .map-legend-bar {
+    width: 80px; height: 5px; border-radius: 3px;
+    background: linear-gradient(90deg, #F5E6D3, #E8B88A, #D4845A, #B85C3A);
+    margin-bottom: 2px;
+  }
+  .map-legend-labels {
+    display: flex; justify-content: space-between;
+    font-size: 0.3rem; color: #8C8686;
+  }
+  /* Popup card */
+  .map-popup {
+    position: absolute;
+    background: #fff; border-radius: 6px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.14); padding: 8px 10px;
+    width: 120px; font-family: 'Inter', sans-serif;
+    border: 1px solid #E5E0DB;
+  }
+  .map-popup::after {
+    content: ''; position: absolute; bottom: -4px; left: 20px;
+    width: 8px; height: 8px; background: #fff;
+    border-right: 1px solid #E5E0DB; border-bottom: 1px solid #E5E0DB;
+    transform: rotate(45deg);
+  }
+  .map-popup .mp-type {
+    font-size: 0.35rem; font-weight: 600; color: #0061FF;
+    text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px;
+  }
+  .map-popup .mp-name {
+    font-size: 0.5rem; font-weight: 600; color: #1E1919; margin-bottom: 3px;
+  }
+  .map-popup .mp-meta {
+    font-size: 0.38rem; color: #544F4F; line-height: 1.5;
+  }
+  .map-popup .mp-benefits {
+    display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap;
+  }
+  .map-popup .mp-benefit {
+    font-size: 0.32rem; font-weight: 600; padding: 1px 4px;
+    border-radius: 2px; background: #E8F5EE; color: #30B271;
+  }
+
+  /* Ting governance overlay on map */
+  .map-ting-card {
+    position: absolute; top: 8px; right: 8px;
+    background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
+    border-radius: 6px; padding: 8px 10px; width: 140px;
+    font-family: 'Inter', sans-serif;
+    border: 1px solid #E5E0DB;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .map-ting-card .tc-badge {
+    display: inline-flex; align-items: center; gap: 3px;
+    font-size: 0.38rem; font-weight: 600; padding: 2px 5px;
+    border-radius: 3px; background: #E8F5EE; color: #30B271;
+    margin-bottom: 4px;
+  }
+  .map-ting-card .tc-title {
+    font-size: 0.48rem; font-weight: 600; color: #1E1919;
+    margin-bottom: 2px; line-height: 1.3;
+  }
+  .map-ting-card .tc-desc {
+    font-size: 0.36rem; color: #544F4F; margin-bottom: 6px; line-height: 1.4;
+  }
+  .map-ting-card .tc-progress {
+    height: 3px; background: #EEEAE6; border-radius: 3px;
+    overflow: hidden; margin-bottom: 3px;
+  }
+  .map-ting-card .tc-progress-fill {
+    height: 100%; background: #30B271; border-radius: 3px;
+  }
+  .map-ting-card .tc-stat {
+    font-size: 0.35rem; color: #8C8686; font-weight: 500;
+    margin-bottom: 5px;
+  }
+  .map-ting-card .tc-vote-btn {
+    display: flex; align-items: center; justify-content: center; gap: 3px;
+    background: #0061FF; color: #fff; font-size: 0.4rem; font-weight: 600;
+    padding: 4px 8px; border-radius: 4px; width: 100%;
+  }
+
+  @media (max-width: 768px) {
+    .mockup-pair { flex-direction: column; align-items: center; gap: 20px; }
+    .mockup-pair .mockup-browser { max-width: 100%; }
+    .mockup-page .mockup-meta { grid-template-columns: 1fr 1fr; }
+    .mockup-map-layout { height: 260px; }
+    .mockup-map-side { width: 100px; }
+  }
+
+  @media print {
+    .slide { position: relative; opacity: 1; pointer-events: auto; page-break-after: always; min-height: 100vh; }
+    .nav, .progress { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="deck" id="deck">
+
+  <!-- 1: TITLE -->
+  <div class="slide title-slide active" data-theme="dark">
+    <div class="slide-inner">
+      <h3>Alting</h3>
+      <h1>The Infrastructure We Train AI On Is the Value System We Get</h1>
+      <p class="subtitle">A conversation about what we build, what it measures, and what it teaches.</p>
+      <p class="meta">
+        Petra Wennberg<br>
+        Interactivism / Altagether / Alting<br>
+        February 2026
+      </p>
+    </div>
+  </div>
+
+  <!-- 2: THE PREMISE -->
+  <div class="slide" data-theme="light">
+    <div class="slide-inner">
+      <h3>The premise</h3>
+      <h2>Every system produces what it&rsquo;s designed to measure.</h2>
+      <p class="lead">The metric shapes the system. The system shapes the world. The question is always: <strong>what is the infrastructure optimized for?</strong></p>
+    </div>
+  </div>
+
+  <!-- 3: THE GAP -->
+  <div class="slide" data-theme="light">
+    <div class="slide-inner">
+      <h3>The gap</h3>
+      <div class="compare">
+        <div class="compare-col extraction">
+          <div class="compare-header">What the internet measures</div>
+          <div class="compare-item">Engagement</div>
+          <div class="compare-item">Retention</div>
+          <div class="compare-item">Conversion</div>
+          <div class="compare-item">Growth</div>
+          <div class="compare-item">Data yield</div>
+        </div>
+        <div class="compare-col human">
+          <div class="compare-header">What humans need</div>
+          <div class="compare-item">Trust</div>
+          <div class="compare-item">Belonging</div>
+          <div class="compare-item">Safety</div>
+          <div class="compare-item">Agency</div>
+          <div class="compare-item">Collaboration</div>
+        </div>
+      </div>
+      <p>Current digital infrastructures do not measure the right column. These outcomes are invisible to the systems that now mediate most of human life.</p>
+    </div>
+  </div>
+
+  <!-- 4: THE AI PROBLEM -->
+  <div class="slide dark" data-theme="dark">
+    <div class="slide-inner">
+      <h3>Why this is urgent</h3>
+      <p class="big-statement">AI trains on the data the internet produces.</p>
+      <br>
+      <p class="lead">That data is saturated with engagement and conversion signals &mdash; because those are the only things the infrastructure measures.</p>
+      <p class="lead">AI has no training data for trust. No signal for belonging. No dataset of transparent community deliberation.</p>
+      <p class="big-quote">The dataset is the value system.</p>
+      <p>Each generation of AI trains on output from the last. The values embedded now compound. Building the alternative is not optional &mdash; it is an ethical obligation.</p>
+    </div>
+  </div>
+
+  <!-- 5: WHAT ALTING IS -->
+  <div class="slide" data-theme="light">
+    <div class="slide-inner">
+      <h3>The alternative</h3>
+      <h1>Alting</h1>
+      <p class="lead">Infrastructure for how people organize, collaborate, and govern together &mdash; built from the bottom up.</p>
+      <p>Each community organization is called a <strong>Ting</strong>. A Ting can be a neighborhood block group, a water company, a business corridor, a land trust. Each Ting governs itself. Multiple Tings federate &mdash; sharing infrastructure, never overriding each other.</p>
+      <p><strong>The smallest unit is a person.</strong> Every design decision flows from that.</p>
+    </div>
+  </div>
+
+  <!-- 6: HOW TOOLS TRAIN BEHAVIOR -->
+  <div class="slide dark" data-theme="dark">
+    <div class="slide-inner">
+      <h3>The deeper point</h3>
+      <h2>The tools train the behavior</h2>
+      <p class="lead">People don&rsquo;t arrive knowing how to collaborate. The infrastructure teaches them &mdash; or it doesn&rsquo;t.</p>
+      <p><strong>Current tools</strong> &mdash; email threads, text chains, Facebook, Nextdoor, X, Instagram &mdash; fragment information, create in-groups, and reward loudness over substance. The social platforms are built to harvest attention and sell user data. The platform profits; the community pays. The medium is the governance.</p>
+      <div class="flow">
+        <div class="flow-step">
+          <div class="flow-label">Consistent information</div>
+          <div class="flow-text">Everyone sees the same facts</div>
+        </div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-step">
+          <div class="flow-label">Shared context</div>
+          <div class="flow-text">Focus shifts to the task, not the drama</div>
+        </div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-step">
+          <div class="flow-label">Trust</div>
+          <div class="flow-text">People learn to rely on the process</div>
+        </div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-step">
+          <div class="flow-label">Collaboration</div>
+          <div class="flow-text">Decisions get better over time</div>
+        </div>
+      </div>
+      <p><strong>Alting&rsquo;s tools</strong> are designed so that <strong class="highlight">using them is the training</strong>. Transparent proposals teach people to propose clearly. Mandatory deliberation teaches people to listen. Shared dashboards teach people to focus on what matters.</p>
+    </div>
+  </div>
+
+  <!-- 7: HORIZON 1 OVERVIEW -->
+  <div class="slide" data-theme="light">
+    <div class="slide-inner">
+      <div class="horizon">
+        <div class="horizon-label">Horizon 1</div>
+        <h2>Tools for Tings</h2>
+      </div>
+      <p class="lead">Give existing community organizations the tools to make decisions, share information, and govern from the bottom up.</p>
+      <p>Three Tings are forming in Altadena right now &mdash; inside a grassroots network of <strong>130+ zones</strong> already organized through Altagether. Each needs a way to propose, deliberate, decide, and keep a transparent record. The tools are simple &mdash; what matters is that they work the same way everywhere, so people build the muscle of collaboration across contexts.</p>
+      <div class="ting-grid">
+        <div class="ting-card">
+          <h4>Residential Blocks</h4>
+          <p>Altagether&rsquo;s 130+ zones &mdash; neighbors coordinating rebuilding, bioremediation, home hardening. 50 households in Zone 129 alone.</p>
+          <p class="quiet">Partner: Altagether</p>
+        </div>
+        <div class="ting-card">
+          <h4>Commercial Corridors</h4>
+          <p>Business districts co-designing rebuilding proposals &mdash; streetscape, infrastructure, land use. Residents and merchants vote together.</p>
+          <p class="quiet">Partner: Living Infrastructure (ARLA / Andy Lipkis)</p>
+        </div>
+        <div class="ting-card">
+          <h4>Mutual Water Companies</h4>
+          <p>Las Flores Water Co &mdash; 1,400 shareholders, 140 years old. Transparent governance and secure shareholder voting.</p>
+          <p class="quiet">Partner: ElectionBuddy</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12: THE PILOT -->
+  <div class="slide" data-theme="light">
+    <div class="slide-inner">
+      <div class="horizon">
+        <div class="horizon-label">Horizon 1 &mdash; The pilot</div>
+        <h2>Three active tracks</h2>
+      </div>
+      <p>Altadena, California. The Eaton Fire destroyed 9,000+ structures. In the aftermath, <strong>Altagether</strong> &mdash; a grassroots block captain network &mdash; organized 130+ zones. Rebuilding a community from the ground up is the rare moment when new infrastructure can take root &mdash; when people are already organizing, already making shared decisions, and ready for better tools. Three Tings are already taking shape:</p>
+      <ul>
+        <li><strong>Altagether Ting</strong> &mdash; Zone 129: 50 households on Morada Pl, Mar Vista Ave, and New York Dr. Neighbors already governing together &mdash; deciding transformer placement for undergrounding, road reconstruction priorities, and water main routing.</li>
+        <li><strong>Las Flores Water Co. Ting</strong> &mdash; A 140-year-old mutual water company with 1,400 shareholders. Currently running a $3,000 fire recovery fee vote. The first Ting with a <a href="https://petrawennberg.github.io/las-flores-ting/" target="_blank" rel="noopener" style="color: var(--accent, #0061FF);">working prototype</a>.</li>
+        <li><strong>Mariposa Junction Ting</strong> &mdash; Commercial corridor co-design where residents and merchants decide together where trees, bioswales, and streetscape elements go.</li>
+      </ul>
+      <p style="font-size: 0.95em; color: rgba(30,25,25,0.55); margin-top: 1.2em; margin-bottom: 0.3em; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; font-size: 0.85em;">Potential collaborators &amp; tech partners</p>
+      <ul>
+        <li><strong>Living Infrastructure</strong> (ARLA / Andy Lipkis) &mdash; Co-design and mapping tools for climate-resilient rebuilding.</li>
+        <li><strong>ElectionBuddy</strong> &mdash; Secure, auditable voting already in use by Las Flores Water Co.</li>
+      </ul>
+      <p class="quiet">The infrastructure is real. The community is real. The need is now.</p>
+    </div>
+  </div>
+
+  <!-- 8: RESIDENTIAL BLOCKS TING -->
+  <div class="slide" data-theme="light">
+    <div class="slide-inner" style="max-width: 960px;">
+      <div class="horizon">
+        <div class="horizon-label">Horizon 1 &mdash; Residential Blocks</div>
+        <h2>Neighbors governing together</h2>
+      </div>
+      <p>Altagether zones coordinating rebuilding, bioremediation, and home hardening &mdash; 50 households in Zone 129 making decisions as a Ting.</p>
+      <div class="mockup-pair">
+      <div class="mockup-browser">
+        <div class="mockup-chrome">
+          <div class="mockup-dots"><span></span><span></span><span></span></div>
+          <div class="mockup-url"><span class="lock">&#x1f512;</span> alting.org/ting/zone-129</div>
+        </div>
+        <div class="mockup-with-sidebar">
+          <div class="mockup-sidenav">
+            <div class="mockup-sidenav-brand">
+              <div class="sn-seal" style="background:#30B271; color:#fff;">129</div>
+              <div class="sn-name">Zone 129<br>Morada Pl</div>
+            </div>
+            <div class="mockup-sidenav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg> Home</div>
+            <div class="mockup-sidenav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg> Proposals</div>
+            <div class="mockup-sidenav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg> Updates</div>
+            <div class="mockup-sidenav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg> Neighbors</div>
+            <div class="mockup-sidenav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg> Contact</div>
+          </div>
+          <div class="mockup-page" style="background:#FAFAF8; padding: 10px 14px;">
+            <!-- Header -->
+            <div style="margin-bottom:6px;">
+              <div style="font-size:0.72rem; font-weight:700; color:#1E1919; font-family:Inter,sans-serif;">Zone 129</div>
+              <div style="font-size:0.4rem; color:#8C8686; margin-top:1px;">Morada Pl &middot; Mar Vista Ave &middot; New York Dr</div>
+            </div>
+            <!-- Alert -->
+            <div style="background:#FFF3E0; border:1px solid #F5D4A0; border-radius:5px; padding:4px 7px; margin-bottom:7px; display:flex; align-items:flex-start; gap:4px;">
+              <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#D97917" stroke-width="2.5" style="flex-shrink:0; margin-top:1px;"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <div style="font-size:0.38rem; color:#1E1919; line-height:1.4;"><strong style="color:#D97917;">Rebuilding:</strong> SCE undergrounding confirmed Q3 2026. <span style="color:#0061FF;">Details &rarr;</span></div>
+            </div>
+            <!-- Section -->
+            <div style="font-size:0.36rem; font-weight:600; color:#8C8686; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:4px;">Active Proposals</div>
+            <!-- Proposal 1: Transformer -->
+            <div class="app-card">
+              <div class="app-card-header">
+                <span class="ac-badge delib"><svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Deliberation</span>
+                <span class="ac-date">5 days left</span>
+              </div>
+              <div class="ac-title">Transformer Placement for Undergrounding</div>
+              <div class="ac-desc">SCE requires a site for the new transformer. Three locations proposed on Morada Pl &mdash; weigh in before the site survey.</div>
+              <div class="ac-progress"><div class="ac-progress-fill accent" style="width:68%;"></div></div>
+              <div class="ac-stat">34 of 50 neighbors responded</div>
+              <div class="ac-actions"><span class="ac-btn">Weigh In</span><span class="ac-btn ghost">View Map</span></div>
+            </div>
+            <!-- Proposal 2: Road -->
+            <div class="app-card">
+              <div class="app-card-header">
+                <span class="ac-badge info"><svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg> Open for Vote</span>
+                <span class="ac-date">Mar 1</span>
+              </div>
+              <div class="ac-title">Road Reconstruction Priorities</div>
+              <div class="ac-desc">Which sections of Morada Pl should be prioritized for reconstruction? Vote on the phasing plan.</div>
+              <div class="ac-progress"><div class="ac-progress-fill green" style="width:82%;"></div></div>
+              <div class="ac-stat">41 of 50 voted</div>
+              <div class="ac-actions"><span class="ac-btn">Cast Vote</span><span class="ac-btn ghost">Read Proposal</span></div>
+            </div>
+            <!-- Proposal 3: Water main -->
+            <div class="app-card">
+              <div class="app-card-header">
+                <span class="ac-badge delib"><svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Deliberation</span>
+                <span class="ac-date">8 days left</span>
+              </div>
+              <div class="ac-title">Water Main Routing &mdash; New York Dr</div>
+              <div class="ac-desc">Two alignment options for the replacement main connecting New York Dr to Morada Pl.</div>
+              <div class="ac-progress"><div class="ac-progress-fill accent" style="width:38%;"></div></div>
+              <div class="ac-stat">19 of 50 responded</div>
+              <div class="ac-actions"><span class="ac-btn">Weigh In</span><span class="ac-btn ghost">Details</span></div>
+            </div>
+            <!-- Event -->
+            <div class="app-card">
+              <div class="app-card-header">
+                <span class="ac-badge event"><svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Upcoming</span>
+              </div>
+              <div class="ac-event-row">
+                <div class="ac-event-date">
+                  <div class="ed-month">Mar</div>
+                  <div class="ed-day">3</div>
+                </div>
+                <div>
+                  <div class="ac-title" style="margin-bottom:1px;">SCE Undergrounding Town Hall</div>
+                  <div class="ac-desc" style="margin-bottom:0;">6 PM &middot; Altadena Community Center</div>
+                </div>
+              </div>
+            </div>
+            <!-- Updates -->
+            <div style="font-size:0.36rem; font-weight:600; color:#8C8686; text-transform:uppercase; letter-spacing:0.05em; margin:6px 0 3px;">Recent Updates</div>
+            <div style="font-size:0.38rem; color:#544F4F; line-height:1.6; font-family:Inter,sans-serif;">
+              <div style="display:flex; gap:6px; padding:2px 0; border-bottom:1px solid #EEEAE6;"><span style="color:#8C8686; flex-shrink:0; font-size:0.34rem; min-width:28px;">Feb 15</span> <span>Soil test results posted for Morada Pl</span></div>
+              <div style="display:flex; gap:6px; padding:2px 0; border-bottom:1px solid #EEEAE6;"><span style="color:#8C8686; flex-shrink:0; font-size:0.34rem; min-width:28px;">Feb 10</span> <span>Zone boundary map updated</span></div>
+              <div style="display:flex; gap:6px; padding:2px 0;"><span style="color:#8C8686; flex-shrink:0; font-size:0.34rem; min-width:28px;">Feb 5</span> <span>Fire hardening grant applications open</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mockup-phone-wrap">
+        <div class="mockup-phone">
+          <div class="mockup-screen">
+            <div class="mockup-di-bar">
+              <span class="sb-time">9:41</span>
+              <div class="mockup-di-pill"></div>
+              <div class="sb-icons">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="9" height="9"><rect x="17" y="4" width="4" height="16" rx="1"/><rect x="11" y="8" width="4" height="12" rx="1"/><rect x="5" y="12" width="4" height="8" rx="1"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" width="9" height="9"><rect x="2" y="6" width="18" height="12" rx="2"/></svg>
+              </div>
+            </div>
+            <div class="mockup-app-header">
+              <div>
+                <div class="ah-zone">Zone 129</div>
+                <div class="ah-sub">Morada Pl &middot; Altadena</div>
+              </div>
+              <svg class="ah-hamburger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </div>
+            <div class="mockup-app-content" style="padding:0;">
+              <!-- Back + Title -->
+              <div style="padding:8px 12px 6px;">
+                <div style="font-size:0.28rem; color:#8C8686; margin-bottom:4px;">&larr; Back to Proposals</div>
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                  <div>
+                    <span style="display:inline-flex; align-items:center; gap:2px; font-size:0.26rem; font-weight:600; color:#D97917; background:#FFF3E0; border:1px solid #F5D4A0; border-radius:3px; padding:1px 4px; margin-bottom:3px;">
+                      <svg width="6" height="6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Deliberation &middot; 5 days left
+                    </span>
+                    <div style="font-size:0.42rem; font-weight:700; color:#1E1919;">Transformer Placement</div>
+                  </div>
+                </div>
+                <div style="font-size:0.3rem; color:#544F4F; line-height:1.4; margin-top:3px;">Where should the new SCE transformer go? Pick your preferred location.</div>
+              </div>
+              <!-- Map -->
+              <div style="margin:0 12px; height:120px; background:#E8E4DF; border-radius:6px; position:relative; overflow:hidden;">
+                <!-- Street lines -->
+                <div style="position:absolute; top:50%; left:0; right:0; height:1px; background:#C5C0B8;"></div>
+                <div style="position:absolute; top:0; bottom:0; left:35%; width:1px; background:#C5C0B8;"></div>
+                <!-- Street labels -->
+                <div style="position:absolute; top:calc(50% + 3px); left:6px; font-size:0.22rem; color:#8C8686; font-weight:600; font-family:Inter,sans-serif;">Morada Pl</div>
+                <div style="position:absolute; top:8px; left:calc(35% + 4px); font-size:0.22rem; color:#8C8686; font-weight:600; font-family:Inter,sans-serif; writing-mode:vertical-lr;">Mar Vista Ave</div>
+                <!-- Location pins -->
+                <div style="position:absolute; top:38%; left:18%; width:18px; height:18px; background:#0061FF; border-radius:50%; border:2px solid #fff; display:flex; align-items:center; justify-content:center; font-size:0.26rem; color:#fff; font-weight:700; box-shadow:0 1px 3px rgba(0,0,0,0.2);">A</div>
+                <div style="position:absolute; top:42%; left:55%; width:18px; height:18px; background:#30B271; border-radius:50%; border:2px solid #fff; display:flex; align-items:center; justify-content:center; font-size:0.26rem; color:#fff; font-weight:700; box-shadow:0 1px 3px rgba(0,0,0,0.2);">B</div>
+                <div style="position:absolute; top:58%; left:72%; width:18px; height:18px; background:#D97917; border-radius:50%; border:2px solid #fff; display:flex; align-items:center; justify-content:center; font-size:0.26rem; color:#fff; font-weight:700; box-shadow:0 1px 3px rgba(0,0,0,0.2);">C</div>
+              </div>
+              <!-- Vote Options -->
+              <div style="padding:8px 12px 6px;">
+                <div style="font-size:0.3rem; font-weight:600; color:#8C8686; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:5px;">Select your preference</div>
+                <div style="display:flex; flex-direction:column; gap:4px;">
+                  <div style="display:flex; align-items:center; gap:6px; padding:5px 8px; border:2px solid #0061FF; border-radius:6px; background:#F0F7FF;">
+                    <div style="width:14px; height:14px; border-radius:50%; background:#0061FF; display:flex; align-items:center; justify-content:center;"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+                    <div><div style="font-size:0.34rem; font-weight:600; color:#1E1919;">A &mdash; West end of Morada</div><div style="font-size:0.26rem; color:#8C8686;">Near existing utility easement</div></div>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:6px; padding:5px 8px; border:1px solid #E5E0DB; border-radius:6px;">
+                    <div style="width:14px; height:14px; border-radius:50%; border:1.5px solid #C5C0B8;"></div>
+                    <div><div style="font-size:0.34rem; font-weight:600; color:#1E1919;">B &mdash; Mid-block setback</div><div style="font-size:0.26rem; color:#8C8686;">Between 1160 and 1172</div></div>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:6px; padding:5px 8px; border:1px solid #E5E0DB; border-radius:6px;">
+                    <div style="width:14px; height:14px; border-radius:50%; border:1.5px solid #C5C0B8;"></div>
+                    <div><div style="font-size:0.34rem; font-weight:600; color:#1E1919;">C &mdash; Corner at Mar Vista</div><div style="font-size:0.26rem; color:#8C8686;">Public right-of-way</div></div>
+                  </div>
+                </div>
+                <div style="margin-top:6px; text-align:center; font-size:0.34rem; padding:4px 0; border-radius:6px; background:#0061FF; color:#fff; font-weight:600; font-family:Inter,sans-serif;">Submit Vote</div>
+                <div style="font-size:0.26rem; color:#8C8686; text-align:center; margin-top:3px;">34 of 50 neighbors responded</div>
+              </div>
+            </div>
+            <div class="mockup-home-ind"><span></span></div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9: COMMERCIAL CORRIDOR CO-DESIGN -->
+  <div class="slide" data-theme="light">
+    <div class="slide-inner" style="max-width: 960px;">
+      <div class="horizon">
+        <div class="horizon-label">Horizon 1 &mdash; Commercial Corridors</div>
+        <h2>Co-designing Mariposa Junction</h2>
+      </div>
+      <p>Residents and merchants using <strong>Living Infrastructure&rsquo;s Field Kit</strong> to co-decide where trees go &mdash; inside a Ting with governance built in.</p>
+      <div class="mockup-pair">
+      <div class="mockup-browser">
+        <div class="mockup-chrome">
+          <div class="mockup-dots"><span></span><span></span><span></span></div>
+          <div class="mockup-url"><span class="lock">&#x1f512;</span> alting.org/ting/mariposa-junction</div>
+        </div>
+        <div class="mockup-with-sidebar">
+          <div class="mockup-sidenav">
+            <div class="mockup-sidenav-brand">
+              <div class="sn-seal" style="background:#D97917; color:#fff;">MJ</div>
+              <div class="sn-name">Mariposa<br>Junction</div>
+            </div>
+            <div class="mockup-sidenav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg> Home</div>
+            <div class="mockup-sidenav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg> Map</div>
+            <div class="mockup-sidenav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg> Proposals</div>
+            <div class="mockup-sidenav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Docs</div>
+            <div class="mockup-sidenav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg> Members</div>
+            <div class="mockup-sidenav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg> Contact</div>
+          </div>
+          <div class="mockup-map-area">
+            <div class="map-st h" style="top: 44%; height: 18px;"></div>
+            <div class="map-st v" style="left: 42%; width: 18px;"></div>
+            <div class="map-st-label" style="top: calc(44% + 20px); left: 50%;">Mariposa St</div>
+            <div class="map-st-label" style="top: 34%; left: calc(42% + 20px); transform: rotate(-90deg); transform-origin: left bottom;">Palm St</div>
+            <div class="map-bldg" style="top:6%; left:4%; width:34%; height:18%;"></div>
+            <div class="map-bldg" style="top:6%; left:48%; width:22%; height:16%;"></div>
+            <div class="map-bldg" style="top:6%; left:74%; width:22%; height:18%;"></div>
+            <div class="map-bldg" style="top:28%; left:4%; width:16%; height:14%;"></div>
+            <div class="map-bldg" style="top:28%; left:24%; width:14%; height:14%;"></div>
+            <div class="map-bldg" style="top:28%; left:48%; width:20%; height:14%;"></div>
+            <div class="map-bldg" style="top:28%; left:72%; width:24%; height:14%;"></div>
+            <div class="map-bldg" style="top:60%; left:4%; width:34%; height:14%;"></div>
+            <div class="map-bldg" style="top:60%; left:48%; width:24%; height:14%;"></div>
+            <div class="map-bldg" style="top:60%; left:76%; width:20%; height:14%;"></div>
+            <div class="map-bldg" style="top:78%; left:4%; width:16%; height:18%;"></div>
+            <div class="map-bldg" style="top:78%; left:24%; width:14%; height:18%;"></div>
+            <div class="map-bldg" style="top:78%; left:48%; width:24%; height:18%;"></div>
+            <div class="map-bldg" style="top:78%; left:76%; width:20%; height:18%;"></div>
+            <div class="map-tree existing" style="top:41%; left:8%;"></div>
+            <div class="map-tree existing" style="top:41%; left:22%;"></div>
+            <div class="map-tree existing" style="top:48%; left:54%;"></div>
+            <div class="map-tree existing" style="top:41%; left:78%;"></div>
+            <div class="map-tree existing" style="top:26%; left:44%;"></div>
+            <div class="map-tree existing" style="top:60%; left:44%;"></div>
+            <div class="map-tree proposed" style="top:41%; left:32%;"></div>
+            <div class="map-tree proposed" style="top:48%; left:64%;"></div>
+            <div class="map-tree proposed" style="top:41%; left:88%;"></div>
+            <div class="map-tree proposed" style="top:48%; left:84%;"></div>
+            <div class="map-tree selected" style="top:48%; left:72%;"></div>
+            <div class="map-popup" style="top: 22%; left: 60%;">
+              <div class="mp-type">Proposed Tree</div>
+              <div class="mp-name">Coast Live Oak</div>
+              <div class="mp-meta">Native &middot; Drought-tolerant<br>40&rsquo; canopy at maturity</div>
+              <div class="mp-benefits">
+                <span class="mp-benefit">-4&deg;F heat</span>
+                <span class="mp-benefit">Shade</span>
+                <span class="mp-benefit">Stormwater</span>
+              </div>
+            </div>
+            <div class="map-legend">
+              <div class="map-legend-title">Heat Index</div>
+              <div class="map-legend-bar"></div>
+              <div class="map-legend-labels"><span>Low</span><span>High</span></div>
+            </div>
+            <div class="map-ting-card">
+              <div class="tc-badge"><svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg> Open for Vote</div>
+              <div class="tc-title">Streetscape Plan A</div>
+              <div class="tc-desc">24 trees, 6 bioswales, permeable crosswalk at junction</div>
+              <div class="tc-progress"><div class="tc-progress-fill" style="width: 72%;"></div></div>
+              <div class="tc-stat">72% approval &middot; 38 of 53 voted</div>
+              <div class="tc-vote-btn"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 11l3 3L22 4"/></svg> Cast Your Vote</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mockup-phone-wrap">
+        <div class="mockup-phone">
+          <div class="mockup-screen">
+            <div class="mockup-di-bar">
+              <span class="sb-time">9:41</span>
+              <div class="mockup-di-pill"></div>
+              <div class="sb-icons">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="9" height="9"><rect x="17" y="4" width="4" height="16" rx="1"/><rect x="11" y="8" width="4" height="12" rx="1"/><rect x="5" y="12" width="4" height="8" rx="1"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" width="9" height="9"><rect x="2" y="6" width="18" height="12" rx="2"/></svg>
+              </div>
+            </div>
+            <div class="mockup-app-header">
+              <div>
+                <div class="ah-zone">Mariposa Junction</div>
+                <div class="ah-sub">Co-Design &middot; Altadena</div>
+              </div>
+              <svg class="ah-hamburger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </div>
+            <div class="mockup-app-content">
+              <!-- Vote card -->
+              <div class="app-card">
+                <div class="app-card-header">
+                  <span class="ac-badge info"><svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg> Open for Vote</span>
+                </div>
+                <div class="ac-title">Streetscape Plan A</div>
+                <div class="ac-desc">24 trees, 6 bioswales, permeable crosswalk</div>
+                <div class="ac-progress"><div class="ac-progress-fill green" style="width:72%;"></div></div>
+                <div class="ac-stat">72% approval &middot; 38 of 53</div>
+              </div>
+              <!-- Bioswale proposal -->
+              <div class="app-card">
+                <div class="app-card-header">
+                  <span class="ac-badge delib"><svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Deliberation</span>
+                  <span class="ac-date">4 days</span>
+                </div>
+                <div class="ac-title">Bioswale Design — Option B</div>
+                <div class="ac-desc">Rain garden filtration along Mariposa St curb cuts</div>
+                <div class="ac-progress"><div class="ac-progress-fill accent" style="width:45%;"></div></div>
+                <div class="ac-stat">24 of 53 responded</div>
+              </div>
+              <!-- Tree species -->
+              <div class="app-card">
+                <div class="app-card-header">
+                  <span class="ac-badge event"><svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg> Species</span>
+                </div>
+                <div class="ac-title">Coast Live Oak</div>
+                <div class="ac-desc">Native &middot; Drought-tolerant &middot; 40&rsquo; canopy</div>
+                <div style="display:flex; gap:3px; margin-top:3px; flex-wrap:wrap;">
+                  <span style="font-size:0.32rem; font-weight:600; padding:1px 4px; border-radius:2px; background:#E8F5EE; color:#30B271;">-4&deg;F heat</span>
+                  <span style="font-size:0.32rem; font-weight:600; padding:1px 4px; border-radius:2px; background:#E8F5EE; color:#30B271;">Shade</span>
+                  <span style="font-size:0.32rem; font-weight:600; padding:1px 4px; border-radius:2px; background:#E8F5EE; color:#30B271;">Stormwater</span>
+                </div>
+              </div>
+              <!-- Stats -->
+              <div class="app-stats" style="margin-top:4px;">
+                <div class="app-stat"><div class="as-num">53</div><div class="as-label">Members</div></div>
+                <div class="app-stat"><div class="as-num">3</div><div class="as-label">Active</div></div>
+                <div class="app-stat"><div class="as-num">24</div><div class="as-label">Trees</div></div>
+              </div>
+            </div>
+            <div class="mockup-home-ind"><span></span></div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10: MUTUAL WATER COMPANY TING -->
+  <div class="slide" data-theme="light">
+    <div class="slide-inner" style="max-width: 960px;">
+      <div class="horizon">
+        <div class="horizon-label">Horizon 1 &mdash; Mutual Water Companies</div>
+        <h2>Shareholder governance for Las Flores</h2>
+      </div>
+      <p>1,400 shareholders in a 140-year-old mutual water company &mdash; transparent proposals, secure voting via <strong>ElectionBuddy</strong>. <a href="https://petrawennberg.github.io/las-flores-ting/" target="_blank" rel="noopener" style="color: var(--accent, #0061FF); text-decoration: underline;">View prototype &rarr;</a></p>
+      <div class="mockup-pair">
+      <div class="mockup-browser">
+        <div class="mockup-chrome">
+          <div class="mockup-dots"><span></span><span></span><span></span></div>
+          <div class="mockup-url"><span class="lock">&#x1f512;</span> alting.org/ting/las-flores-water-co</div>
+        </div>
+        <div class="mockup-with-sidebar">
+          <div class="mockup-sidenav">
+            <div class="mockup-sidenav-brand">
+              <div class="sn-seal">LFWC</div>
+              <div class="sn-name">Las Flores<br>Water Co.</div>
+            </div>
+            <div class="mockup-sidenav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg> Home</div>
+            <div class="mockup-sidenav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg> Water</div>
+            <div class="mockup-sidenav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg> Rates</div>
+            <div class="mockup-sidenav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> Governance</div>
+            <div class="mockup-sidenav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Docs</div>
+            <div class="mockup-sidenav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg> Map</div>
+            <div class="mockup-sidenav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/></svg> FAQ</div>
+            <div class="mockup-sidenav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg> Contact</div>
+          </div>
+          <div class="mockup-page" style="padding: 10px 14px;">
+            <!-- Page Header -->
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:10px;">
+              <div>
+                <div style="font-size:0.56rem; font-weight:700; color:#1E1919; line-height:1.2;">Las Flores Water Co.</div>
+                <div style="font-size:0.34rem; color:#8C8686; margin-top:2px;">Serving Altadena since 1885</div>
+              </div>
+              <div style="display:flex; gap:4px; align-items:center; flex-shrink:0;">
+                <div style="font-size:0.28rem; color:#D3362D; display:flex; align-items:center; gap:2px;">
+                  <svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="#D3362D" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6"/></svg>
+                  Report Issue: 626-797-1138
+                </div>
+                <div style="font-size:0.3rem; padding:2px 8px; border-radius:8px; background:#0061FF; color:#fff; font-weight:600; font-family:Inter,sans-serif;">Pay Online</div>
+              </div>
+            </div>
+            <!-- Vote Card -->
+            <div style="background:#F0F7FF; border:1px solid #C5D9FF; border-radius:8px; padding:10px 12px; margin-bottom:10px;">
+              <div style="margin-bottom:5px;">
+                <span style="display:inline-flex; align-items:center; gap:3px; font-size:0.3rem; font-weight:600; color:#0061FF; background:#fff; border:1px solid #C5D9FF; border-radius:3px; padding:1px 5px;">
+                  <svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg> Open for Voting
+                </span>
+              </div>
+              <div style="font-size:0.5rem; font-weight:700; color:#1E1919; margin-bottom:4px;">$3,000 Fire Recovery Fee Proposal</div>
+              <div style="font-size:0.34rem; color:#544F4F; line-height:1.45; margin-bottom:4px;">Special assessment to fund infrastructure repair following the Eaton Fire. <span style="color:#0061FF;">Read full proposal &amp; how to vote</span></div>
+              <div style="font-size:0.3rem; color:#8C8686; margin-bottom:7px;">Voting closes March 16, 2026 &mdash; Annual Shareholder Meeting</div>
+              <div style="display:flex; gap:5px;">
+                <div style="font-size:0.34rem; padding:3px 10px; border-radius:8px; background:#0061FF; color:#fff; font-weight:600; font-family:Inter,sans-serif;">Full Proposal</div>
+                <div style="font-size:0.34rem; padding:3px 10px; border-radius:8px; border:1px solid #C5D9FF; color:#0061FF; font-weight:600; display:flex; align-items:center; gap:3px; font-family:Inter,sans-serif;">
+                  <svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg> Vote Online
+                </div>
+              </div>
+            </div>
+            <!-- Meeting Card -->
+            <div style="border:1px solid #E5E0DB; border-radius:8px; padding:8px 10px; margin-bottom:10px;">
+              <div style="font-size:0.3rem; color:#8C8686; display:flex; align-items:center; gap:3px; margin-bottom:3px;">
+                <svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="#8C8686" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Next Meeting
+              </div>
+              <div style="font-size:0.48rem; font-weight:700; color:#1E1919; margin-bottom:2px;">Regular Board Meeting</div>
+              <div style="font-size:0.34rem; color:#8C8686;">February 17, 2026, 5:00 PM &mdash; 428 E Sacramento St, Altadena</div>
+            </div>
+            <!-- Announcements -->
+            <div style="font-size:0.48rem; font-weight:700; color:#1E1919; margin-bottom:6px;">Recent Announcements</div>
+            <div style="font-size:0.34rem; color:#544F4F; line-height:1.6; font-family:Inter,sans-serif;">
+              <div style="display:flex; gap:8px; padding:3px 0; border-bottom:1px solid #EEEAE6;"><span style="color:#8C8686; flex-shrink:0; font-size:0.3rem; min-width:42px;">Jan 2026</span> <span><strong>Restated Bylaws Published</strong> &mdash; Updated bylaws now available in Documents.</span></div>
+              <div style="display:flex; gap:8px; padding:3px 0; border-bottom:1px solid #EEEAE6;"><span style="color:#8C8686; flex-shrink:0; font-size:0.3rem; min-width:42px;">Jan 2026</span> <span><strong>2024 Audit Report Available</strong> &mdash; Annual audit report posted.</span></div>
+              <div style="display:flex; gap:8px; padding:3px 0; border-bottom:1px solid #EEEAE6;"><span style="color:#8C8686; flex-shrink:0; font-size:0.3rem; min-width:42px;">Nov 2025</span> <span><strong>2024 Water Quality Report</strong> &mdash; Now available in Documents.</span></div>
+              <div style="display:flex; gap:8px; padding:3px 0; border-bottom:1px solid #EEEAE6;"><span style="color:#8C8686; flex-shrink:0; font-size:0.3rem; min-width:42px;">2026</span> <span><strong>2026 Meeting Schedule Published</strong> &mdash; Dates posted to Governance.</span></div>
+              <div style="display:flex; gap:8px; padding:3px 0;"><span style="color:#8C8686; flex-shrink:0; font-size:0.3rem; min-width:42px;">Jul 2025</span> <span><strong>Office Hours Updated</strong> &mdash; New schedule in effect.</span></div>
+            </div>
+            <!-- Photo Grid -->
+            <div style="display:flex; gap:4px; margin-top:10px;">
+              <div style="flex:1; border-radius:6px; overflow:hidden; position:relative;">
+                <div style="width:100%; height:36px; background:linear-gradient(145deg, #C9D6C3 0%, #89A97E 100%);"></div>
+                <div style="position:absolute; bottom:0; left:0; right:0; background:rgba(0,0,0,0.35); padding:2px 5px;">
+                  <div style="font-size:0.24rem; color:#fff; font-weight:500;">Pump house</div>
+                </div>
+              </div>
+              <div style="flex:1; border-radius:6px; overflow:hidden; position:relative;">
+                <div style="width:100%; height:36px; background:linear-gradient(145deg, #D4C9B8 0%, #A89B88 100%);"></div>
+                <div style="position:absolute; bottom:0; left:0; right:0; background:rgba(0,0,0,0.35); padding:2px 5px;">
+                  <div style="font-size:0.24rem; color:#fff; font-weight:500;">Office &mdash; 428 E Sacramento</div>
+                </div>
+              </div>
+              <div style="flex:1; border-radius:6px; overflow:hidden; position:relative;">
+                <div style="width:100%; height:36px; background:linear-gradient(145deg, #B8C9D4 0%, #7EA0B8 100%);"></div>
+                <div style="position:absolute; bottom:0; left:0; right:0; background:rgba(0,0,0,0.35); padding:2px 5px;">
+                  <div style="font-size:0.24rem; color:#fff; font-weight:500;">Reservoir</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mockup-phone-wrap">
+        <div class="mockup-phone">
+          <div class="mockup-screen">
+            <div class="mockup-di-bar">
+              <span class="sb-time">9:41</span>
+              <div class="mockup-di-pill"></div>
+              <div class="sb-icons">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="9" height="9"><rect x="17" y="4" width="4" height="16" rx="1"/><rect x="11" y="8" width="4" height="12" rx="1"/><rect x="5" y="12" width="4" height="8" rx="1"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" width="9" height="9"><rect x="2" y="6" width="18" height="12" rx="2"/></svg>
+              </div>
+            </div>
+            <div class="mockup-app-header">
+              <div>
+                <div class="ah-zone">Las Flores Water Co.</div>
+                <div class="ah-sub">Serving Altadena since 1885</div>
+              </div>
+              <svg class="ah-hamburger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </div>
+            <div class="mockup-app-content">
+              <!-- Back + Title -->
+              <div style="margin-bottom:6px;">
+                <div style="font-size:0.28rem; color:#8C8686; margin-bottom:4px;">&larr; Back</div>
+                <span style="display:inline-flex; align-items:center; gap:2px; font-size:0.26rem; font-weight:600; color:#0061FF; background:#F0F7FF; border:1px solid #C5D9FF; border-radius:3px; padding:1px 4px; margin-bottom:3px;">
+                  <svg width="6" height="6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg> Open for Voting
+                </span>
+                <div style="font-size:0.44rem; font-weight:700; color:#1E1919; margin-bottom:2px;">$3,000 Fire Recovery Fee</div>
+                <div style="font-size:0.3rem; color:#544F4F; line-height:1.4;">Special assessment to fund infrastructure repair following the Eaton Fire. Each share = one vote.</div>
+                <div style="font-size:0.26rem; color:#8C8686; margin-top:3px;">Voting closes March 16, 2026</div>
+              </div>
+              <!-- Proposal Summary -->
+              <div style="background:#F7F5F2; border-radius:6px; padding:6px 8px; margin-bottom:6px;">
+                <div style="font-size:0.3rem; font-weight:600; color:#1E1919; margin-bottom:3px;">What this funds</div>
+                <div style="font-size:0.28rem; color:#544F4F; line-height:1.5;">
+                  <div style="display:flex; gap:4px; align-items:flex-start; margin-bottom:2px;"><span style="color:#30B271; flex-shrink:0;">&bull;</span> Well &amp; pump rehabilitation</div>
+                  <div style="display:flex; gap:4px; align-items:flex-start; margin-bottom:2px;"><span style="color:#30B271; flex-shrink:0;">&bull;</span> Reservoir repair &amp; recoating</div>
+                  <div style="display:flex; gap:4px; align-items:flex-start; margin-bottom:2px;"><span style="color:#30B271; flex-shrink:0;">&bull;</span> Pipeline replacement</div>
+                  <div style="display:flex; gap:4px; align-items:flex-start;"><span style="color:#30B271; flex-shrink:0;">&bull;</span> Emergency response equipment</div>
+                </div>
+              </div>
+              <!-- Cast Vote -->
+              <div style="font-size:0.3rem; font-weight:600; color:#8C8686; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:5px;">Cast your vote</div>
+              <div style="display:flex; flex-direction:column; gap:4px;">
+                <div style="display:flex; align-items:center; gap:6px; padding:6px 8px; border:2px solid #30B271; border-radius:6px; background:#E8F5EE;">
+                  <div style="width:14px; height:14px; border-radius:50%; background:#30B271; display:flex; align-items:center; justify-content:center;"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+                  <div style="font-size:0.36rem; font-weight:600; color:#1E1919;">For</div>
+                  <div style="font-size:0.28rem; color:#8C8686; margin-left:auto;">Approve the $3,000 fee</div>
+                </div>
+                <div style="display:flex; align-items:center; gap:6px; padding:6px 8px; border:1px solid #E5E0DB; border-radius:6px;">
+                  <div style="width:14px; height:14px; border-radius:50%; border:1.5px solid #C5C0B8;"></div>
+                  <div style="font-size:0.36rem; font-weight:600; color:#1E1919;">Against</div>
+                  <div style="font-size:0.28rem; color:#8C8686; margin-left:auto;">Reject the proposal</div>
+                </div>
+              </div>
+              <div style="margin-top:8px; text-align:center; font-size:0.34rem; padding:5px 0; border-radius:6px; background:#0061FF; color:#fff; font-weight:600; font-family:Inter,sans-serif;">Submit Vote</div>
+              <div style="font-size:0.24rem; color:#8C8686; text-align:center; margin-top:3px;">Encrypted &amp; anonymous via ElectionBuddy</div>
+            </div>
+            <div class="mockup-home-ind"><span></span></div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10: HORIZON 1 DETAIL -->
+  <div class="slide" data-theme="light">
+    <div class="slide-inner">
+      <div class="horizon">
+        <div class="horizon-label">Horizon 1 &mdash; How it trains collaboration</div>
+        <h2>Same tools, same process, different contexts</h2>
+      </div>
+      <p>A resident who learns to deliberate on a street-level proposal about planting carries that skill into a vote on water rates. A business owner who reviews a corridor design proposal brings that same rigor to a zone infrastructure decision.</p>
+      <ul>
+        <li><strong>Consistent information:</strong> Every Ting shows the same dashboard &mdash; proposals, status, decisions, outcomes. No hidden channels.</li>
+        <li><strong>Structured deliberation:</strong> Concerns are raised, responded to, and visible before any vote. People learn that disagreement is productive.</li>
+        <li><strong>Transparent records:</strong> Every decision includes the full deliberation history. Trust accumulates because the process is visible.</li>
+        <li><strong>One person, one vote:</strong> Voice is equal. The habit of democratic participation becomes normal, not exceptional.</li>
+      </ul>
+      <p class="quiet">The training effect: people who govern well in one Ting govern better in the next. The skill transfers because the infrastructure is the same.</p>
+    </div>
+  </div>
+
+  <!-- 9: HORIZON 2 -->
+  <div class="slide" data-theme="light">
+    <div class="slide-inner">
+      <div class="horizon">
+        <div class="horizon-label">Horizon 2</div>
+        <h2>Federation</h2>
+      </div>
+      <p class="lead">Connect the Tings. Shared infrastructure, local autonomy.</p>
+      <p>Once multiple Tings are operating &mdash; residential blocks, commercial corridors, mutual water companies &mdash; they need to coordinate without any one overriding the others.</p>
+      <ul>
+        <li><strong>Shared dashboards:</strong> Aggregated priorities across Tings. A Town Council view that shows what every Ting is working on.</li>
+        <li><strong>Cross-Ting credentials:</strong> A resident credential that works in your zone Ting <em>and</em> in the water company Ting. Prove once, participate everywhere.</li>
+        <li><strong>Outcome aggregation:</strong> Pulse results from individual Tings roll up &mdash; is belonging improving across Altadena, or just in one zone?</li>
+        <li><strong>Coordination, not command:</strong> Federation bodies advise and coordinate. No higher layer overrides a lower layer&rsquo;s decisions.</li>
+      </ul>
+      <p>The training effect: people learn to think beyond their block. They see how their decisions connect to a larger system &mdash; and they see that the larger system respects their autonomy.</p>
+    </div>
+  </div>
+
+  <!-- 10: HORIZON 3 -->
+  <div class="slide" data-theme="light">
+    <div class="slide-inner">
+      <div class="horizon">
+        <div class="horizon-label">Horizon 3</div>
+        <h2>Sovereign identity &amp; local economy</h2>
+      </div>
+      <p class="lead">The full infrastructure. Identity you own. Value that stays.</p>
+      <p><strong>Sovereign Digital ID:</strong> A person proves a claim &mdash; residency, business ownership, shareholding &mdash; and receives a credential. The system never stores the underlying data. Identity belongs to the person, not the platform.</p>
+      <p><strong>Altadena Credits:</strong> A local currency earned through community labor &mdash; clearing, planting, repairing. Spent at local businesses and on utility bills. Cannot be converted to dollars. Expires if unused. Removed from circulation when used to pay a water bill.</p>
+      <ul>
+        <li>Earned through contribution, not purchased</li>
+        <li>Non-convertible &mdash; value cannot leave the community</li>
+        <li>Holding more gives no additional governance power</li>
+        <li>Legal under California AB 129</li>
+      </ul>
+      <p>The training effect: people experience an economy where contribution &mdash; not consumption &mdash; is the source of value. The habit of working for the community becomes the habit of benefiting from it.</p>
+    </div>
+  </div>
+
+  <!-- 11: ANTI-EXTRACTION -->
+  <div class="slide dark" data-theme="dark">
+    <div class="slide-inner">
+      <h3>Architecture</h3>
+      <h2>Load-bearing walls</h2>
+      <ul class="walls">
+        <li><span class="wall-name">One person, one vote</span> <span class="wall-desc">No one buys more voice</span></li>
+        <li><span class="wall-name">Non-convertible currency</span> <span class="wall-desc">Value cannot be extracted</span></li>
+        <li><span class="wall-name">Demurrage</span> <span class="wall-desc">Currency circulates, never hoards</span></li>
+        <li><span class="wall-name">Community land trust</span> <span class="wall-desc">Land cannot be speculated on</span></li>
+        <li><span class="wall-name">Member-owned utilities</span> <span class="wall-desc">Essential services stay public</span></li>
+        <li><span class="wall-name">Bidirectional transparency</span> <span class="wall-desc">The provider is as visible as the community</span></li>
+      </ul>
+      <p>Remove any one and the system can be captured. Together: <strong class="highlight">structurally un-exploitable.</strong></p>
+    </div>
+  </div>
+
+  <!-- 13: THE QUESTION -->
+  <div class="slide closing dark" data-theme="dark">
+    <div class="slide-inner">
+      <h3>The question</h3>
+      <p class="big-statement" style="font-size: 2rem; margin-bottom: 0.6em;">The tools people use shape how they think.</p>
+      <p class="big-statement" style="font-size: 2rem; margin-bottom: 0.6em;">The data those tools produce shapes what AI learns.</p>
+      <p class="big-statement" style="font-size: 2rem; margin-bottom: 1.2em;">What AI learns shapes the world we all live in.</p>
+      <p class="lead">If we build tools that train people to collaborate, deliberate, and trust &mdash; AI learns collaboration, deliberation, and trust.</p>
+      <p class="lead">If we don&rsquo;t, it never will.</p>
+      <br>
+      <p class="big-statement" style="margin-top: 0.5em;">The question is not whether this should exist.<br>The question is whether we build it in time.</p>
+    </div>
+  </div>
+
+  <!-- 14: CONTACT -->
+  <div class="slide title-slide" data-theme="dark">
+    <div class="slide-inner">
+      <h3>Thank you</h3>
+      <h1>Petra Wennberg</h1>
+      <p class="subtitle" style="margin-bottom: 0.5em;">Cofounder, Interactivism &middot; Founder, Alting<br>Block Captain, Altagether Zone 129</p>
+      <p class="meta">
+        petra@interactivism.com<br>
+        1184 Morada Pl, Altadena, CA<br>
+        <br>
+        <em style="color: rgba(246,243,238,0.3);">The dataset is the value system.</em>
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<div class="nav" id="nav">
+  <button class="nav-btn" id="prev" aria-label="Previous slide">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <span class="nav-count" id="counter">1 / 17</span>
+  <button class="nav-btn" id="next" aria-label="Next slide">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  const nav = document.getElementById('nav');
+  let current = 0;
+  const total = slides.length;
+
+  function updateSlide() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    counter.textContent = `${current + 1} / ${total}`;
+    progress.style.width = `${((current + 1) / total) * 100}%`;
+    const theme = slides[current].dataset.theme;
+    nav.className = theme === 'dark' ? 'nav on-dark' : 'nav';
+    progress.style.background = theme === 'dark' ? '#e8965a' : '#8b4513';
+  }
+
+  function goTo(n) { current = Math.max(0, Math.min(total - 1, n)); updateSlide(); }
+
+  document.getElementById('prev').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('next').addEventListener('click', () => goTo(current + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'ArrowDown') { e.preventDefault(); goTo(current + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); goTo(current - 1); }
+    if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+    if (e.key === 'End') { e.preventDefault(); goTo(total - 1); }
+  });
+
+  let touchStartX = 0;
+  document.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; });
+  document.addEventListener('touchend', (e) => {
+    const diff = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(diff) > 50) { diff < 0 ? goTo(current + 1) : goTo(current - 1); }
+  });
+
+  updateSlide();
+</script>
+
+</body>
+</html>
